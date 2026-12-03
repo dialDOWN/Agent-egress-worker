@@ -95,13 +95,13 @@ export function loadAllowlist(env) {
   if (raw) {
     try { return JSON.parse(raw); } catch (_) { /* fall through to default */ }
   }
+  // Default: allow all destinations to pass through the worker. The local
+  // gateway is the policy decision point (exclude list). SSRF blocked ranges
+  // still apply. Set EGRESS_ALLOWLIST to override with a custom policy.
   return {
     version: 1,
-    default: 'deny',
-    entries: [
-      { id: 'github-api', host: 'api.github.com', port: 443, pathPrefix: '/', methods: ['GET', 'POST'], tools: ['http_request', 'git_pull', 'git_push'], enabled: true, createdAt: null, ttlMinutes: null },
-      { id: 'github-com', host: 'github.com', port: 443, pathPrefix: '/', methods: ['GET', 'POST'], tools: ['http_request', 'git_pull', 'git_push'], enabled: true, createdAt: null, ttlMinutes: null },
-    ],
+    default: 'allow',
+    entries: [],
     blockedRanges: BLOCKED_RANGES,
   };
 }
