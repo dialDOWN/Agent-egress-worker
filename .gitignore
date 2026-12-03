@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+.wrangler/
+dist/
+build/
+
+# Environment / secrets
+.env
+.env.local
+.env.*.local
+*.dev.vars
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*

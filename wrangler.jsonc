@@ -1,0 +1,26 @@
+// Agent Egress Worker — Cloudflare upstream for non-local agent egress
+// Deploy: node "$(command -v wrangler)" deploy  (wrangler shebang is broken on this device)
+// Secrets: node "$(command -v wrangler)" secret put <NAME>
+// D1 DB: agent-egress-audit (created 2026-12-03)
+{
+	"name": "agent-egress-worker",
+	"main": "src/index.js",
+	"compatibility_date": "2026-12-03",
+	"d1_databases": [
+		{ "binding": "AUDIT_DB", "database_name": "agent-egress-audit", "database_id": "c33aa8c3-90db-49e0-9059-303d9aa224c1" }
+	],
+	"durable_objects": {
+		"bindings": [
+			{ "name": "SESSION_STORE", "class_name": "SessionStore" }
+		]
+	},
+	"exports": {
+		"SessionStore": {
+			"type": "durable-object",
+			"storage": "sqlite"
+		}
+	},
+	"observability": {
+		"enabled": true
+	}
+}
